@@ -12,6 +12,7 @@
     "test:unit": "pnpm test:unit",
     "test:integration": "pnpm test:integration",
     "test:e2e": "pnpm test:e2e",
+    "test:files": "pnpm exec vitest run",
     "dev": "pnpm dev",
     "db:generate": "pnpm db:generate",
     "db:migrate": "pnpm db:migrate",

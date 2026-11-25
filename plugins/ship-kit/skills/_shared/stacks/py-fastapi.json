@@ -12,6 +12,7 @@
     "test:unit": "uv run pytest tests/unit -q",
     "test:integration": "uv run pytest tests/integration -q",
     "test:e2e": "uv run pytest tests/e2e -q",
+    "test:files": "uv run pytest -q",
     "dev": "make api",
     "db:generate": "uv run alembic revision --autogenerate -m",
     "db:migrate": "uv run alembic upgrade head",

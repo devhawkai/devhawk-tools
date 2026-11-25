@@ -44,6 +44,27 @@ Without this line every `$FACTORY_*` below is unset. A verb this repo does not
 define resolves to a command that fails loudly rather than to the empty string,
 so a missing toolchain declaration surfaces here instead of at deploy.
 
+### Verify as you go
+
+Steps 2 to 6 each end with a **step check**. Do not start the next step until it is green:
+
+```bash
+eval "$FACTORY_TYPECHECK"
+eval "$FACTORY_TEST_FILES <test files this step affects>"   # if there are any
+```
+
+"Affects" means the Step 1 acceptance tests for the behaviour this step adds, plus the existing
+tests for code it changed, from any tier. `test:files` runs exactly the files you name and
+nothing else; Step 8 runs the whole suite. Do not use `$FACTORY_TEST_UNIT` or
+`$FACTORY_TEST_INTEGRATION` here: on the Python stack they name their tier's directory, so pytest
+runs the whole tier, including acceptance tests for steps you have not reached. If the repo does
+not declare `test:files`, the variable fails with a message saying so; run `$FACTORY_TEST` instead.
+
+If the check fails, fix it now and re-run until it is clean. Here an error points at the step
+that caused it. Found at Step 8, the same error could come from any of five steps. Step 1's
+acceptance tests are expected to fail until the step that implements their behaviour; a test
+for a step you have finished must pass.
+
 ### 1. Acceptance tests first
 
 Before any implementation code, turn the acceptance criteria into tests. Tests written after the
@@ -84,6 +105,7 @@ assertion to get green.
 - [ ] Run `$FACTORY_DB_GENERATE` to create migration
 - [ ] Review generated SQL migration file
 - [ ] Run `$FACTORY_DB_MIGRATE` to apply locally
+- [ ] Step check green: typecheck, plus the schema's validation tests
 - Reference: docs/database-patterns.md
 
 #### Seed-data convention
@@ -108,6 +130,7 @@ To change a default value in code, ship a Drizzle migration with an explicit `UP
 - [ ] Validate ALL input with Zod schemas
 - [ ] Check session before any data access. **Org variant:** also check `session.session.activeOrganizationId` and filter queries by it. **Solo variant:** check `session.user.role` for admin-gated mutations.
 - [ ] API routes only for webhooks or external consumers
+- [ ] Step check green: typecheck, plus the acceptance tests for these actions and routes
 - Reference: docs/conventions.md
 
 ### 4. Background jobs (if async work)
@@ -115,6 +138,7 @@ To change a default value in code, ship a Drizzle migration with an explicit `UP
 - [ ] Create processor in `lib/jobs/processors/`
 - [ ] Register worker in `lib/jobs/worker.ts`
 - [ ] Enqueue from Server Action or API route
+- [ ] Step check green: typecheck, plus the processor's tests
 - Reference: docs/background-jobs.md
 
 ### 5. UI
@@ -126,12 +150,14 @@ To change a default value in code, ship a Drizzle migration with an explicit `UP
 - [ ] Show loading states with Suspense boundaries
 - [ ] Add purposeful transitions for state changes (avoid gratuitous animation)
 - Use the `frontend-design` skill for pages or components that are user-facing and visually significant
+- [ ] Step check green: typecheck, plus any unit tests for the components (E2E runs in Step 7)
 - Reference: docs/conventions.md (UI design principles section)
 
 ### 6. Auth (if role-based or protected)
 - [ ] Session check in Server Component or Server Action
 - [ ] **Org variant:** organization check for tenant-scoped features. **Solo variant:** role check (`session.user.role === "admin"`) for admin-gated features.
 - [ ] Middleware route protection if entire route group is protected
+- [ ] Step check green: typecheck, plus the no-session and wrong-tenant or wrong-role tests
 - Reference: docs/auth-patterns.md
 
 ### 7. Complete the tests (mandatory)
@@ -151,6 +177,10 @@ After test-gen completes, verify:
 - Reference: docs/testing-patterns.md
 
 ### 8. Verify
+
+The full gate, once. With every step check green, this should find little; anything it does
+find is something the steps did not cover.
+
 - [ ] `$FACTORY_TYPECHECK` passes
 - [ ] `$FACTORY_LINT` passes
 - [ ] `$FACTORY_TEST` passes
