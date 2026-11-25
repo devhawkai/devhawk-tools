@@ -88,7 +88,7 @@ assertion to get green.
 
 #### Seed-data convention
 
-If your feature requires reference data (a new role, a new system property, a new pipeline status, default ratios, etc.), add it to `lib/db/seed.ts` using `onConflictDoNothing` against an explicit unique target. **Never use `onConflictDoUpdate`** — the seed runs on every deploy via the pre-deploy job (`drizzle-kit migrate && tsx lib/db/seed.ts`) against prod databases that have been edited via admin UIs. An upsert silently reverts those edits on every deploy.
+If your feature requires reference data (a new role, a new system property, a new pipeline status, default ratios, etc.), add it to `lib/db/seed.ts` using `onConflictDoNothing` against an explicit unique target. **Never use `onConflictDoUpdate`** — the seed runs on every deploy, in the post-deploy `db-seed` job (`scripts/predeploy-seed.sh`), against prod databases that have been edited via admin UIs. An upsert silently reverts those edits on every deploy.
 
 ```typescript
 // ✓ additive — leaves admin-UI-edited rows alone
