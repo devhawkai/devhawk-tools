@@ -1,14 +1,10 @@
 ---
 name: security-brief
-description: >
-  Process the open `security/alerts` PR from the daily Trivy scan. Walks the
-  reviewer through each finding in security/SECURITY-BRIEF.md, asks fix /
-  suppress / accept-risk / false-positive, applies the action, updates the
-  brief, runs lint + typecheck + unit tests, and pushes (never auto-merges).
-  Triggers on "process security brief", "review security alerts", "handle
-  security/alerts", "security-brief", "process trivy findings". Distinct from
-  the built-in `/security-review` (which scans an arbitrary branch's diff).
-
+description: >-
+  Process the open security/alerts PR from the daily Trivy scan: walk each finding (fix, suppress,
+  accept risk, false positive), apply it, update the brief, run the checks and push without
+  merging. Run /security-brief.
+disable-model-invocation: true
 ---
 
 # Security brief processor
@@ -16,6 +12,10 @@ description: >
 One invocation = one full pass through the open `security/alerts` PR. The skill's
 job is to translate "the daily scan found N things" into "N things resolved with
 documented rationale" — no half-states, no orphan findings.
+
+## Not for
+
+- Scanning an arbitrary branch's diff for vulnerabilities: that is the built-in `/security-review`.
 
 ## Pre-flight
 

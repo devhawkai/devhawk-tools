@@ -11,10 +11,10 @@ commands are listed so you know what's possible.
 |---|---|---|
 | `/add-card` | Creates one card correctly: checks for duplicates first, puts it in **INBOX** (an idea still to be discussed) or **BACKLOG** (agreed work), fills in the standard fields, and records where the request came from | "add a ticket for the broken export button", "log a bug: the invoice total is wrong", "park this idea: dark mode" |
 | `/add-comment` | Posts a properly formatted comment on a card, including @mentions | "comment on the login card that the fix is deployed", "tell @Sam on the export ticket that it's ready to test" |
-| `/asana-bootstrap` | Creates a **new** Asana project already set up the standard way (columns, fields, admins) | "create an Asana project for the Acme rebuild" |
+| `/asana-bootstrap` | Creates a **new** Asana project already set up the standard way (columns, fields, admins) | type `/asana-bootstrap` — Claude won't start it on its own |
 | `/asana-hygiene` | Checks an **existing** board against the standard and fixes what it can: missing fields, missing estimates, stale INBOX items, cards with no owner | "clean up the Website board", "audit the board" |
 | `/milestone-mapper` | Builds a one-page progress report (what shipped, what's next, what's blocked) as a web page you can share. Reads the board — changes nothing | "make a milestone tracker for Acme", "build a status page" |
-| `/pm-setup` | One-time setup, and the first thing to run if Asana stops working | "connect Asana", "Asana isn't working" |
+| `/pm-setup` | One-time setup, and the first thing to run if Asana stops working | type `/pm-setup` — Claude won't start it on its own |
 
 If typing `/add-card` says the command isn't found, try `/pm-kit:add-card`.
 
@@ -84,7 +84,7 @@ pm-kit works best on boards laid out the standard way:
 
 You don't need to build this by hand:
 
-- **New project?** Ask Claude to *"create an Asana project for …"* (`/asana-bootstrap`).
+- **New project?** Type `/asana-bootstrap`.
 - **Existing project?** Ask Claude to *"audit the … board"* (`/asana-hygiene`). It reports what's
   missing and offers to fix it.
 

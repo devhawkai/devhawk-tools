@@ -1,15 +1,9 @@
 ---
 name: uat-run
-description: >
-  Run user-acceptance testing against a running app: drive a real browser
-  through each acceptance criterion as a user would and return a per-criterion
-  pass / fail / unclear verdict with evidence and screenshots. Reads criteria
-  from a file, a card, the active card, or the prompt — never invents them. Read-only by default — it
-  validates, it never mutates — with sign-in as the one opt-in exception.
-  Headless by default and says so; --headed shows the window. Triggers on "run
-  uat", "uat this", "acceptance test", "check the acceptance criteria",
-  "uat-run", or "demo the uat agent".
-
+description: >-
+  Run UAT against a running app: drive a real browser through each acceptance criterion and return
+  pass, fail or unclear with evidence and screenshots; read-only, headless unless --headed. Use
+  for "run uat", "check the acceptance criteria", "acceptance test", "uat-run".
 ---
 
 # UAT Run

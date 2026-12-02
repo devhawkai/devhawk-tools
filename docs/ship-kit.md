@@ -49,11 +49,11 @@ Two free plugins from Anthropic make ship-kit better. In Claude Code:
 | `/test-run` | Runs your tests and writes a one-page summary of what passed and failed | "run the tests", "are the tests passing?" |
 | `/uat-run` | Opens your app in a real browser and checks each acceptance criterion like a person would, with screenshots — changes nothing | "check the acceptance criteria", "run UAT against localhost:3000" |
 | `/create-pr` | Brings your branch up to date and opens a pull request on GitHub | "create a PR", "open a draft PR" |
-| `/pr-review` | Reviews a pull request: style checks, type checks, convention checks and a code review, then posts comments | "review this PR", "review PR 42" |
+| `/pr-review` | Reviews a pull request: style checks, type checks, convention checks and a code review, then posts comments | "review PR 42", "pr review" |
 | `/pr-watch` | Checks your open pull requests and tells you only about the ones that need you | "any PRs ready?", "watch my PRs" |
-| `/card-done` | After a pull request is merged, moves the card along and posts a summary | "merged — close the card" |
+| `/card-done` | After a pull request is merged, moves the card along and posts a summary | "card done", "close this card" (just saying "merged" won't close it) |
 | `/pr-fix-log` | Adds an entry to `docs/pr-fix-log.md` — only if your project keeps that file | "document this PR" |
-| `/security-brief` | Works through findings from a daily security-scan pull request. **Only useful if your repository already runs that scan** — skip it otherwise | "process the security brief" |
+| `/security-brief` | Works through findings from a daily security-scan pull request. **Only useful if your repository already runs that scan** — skip it otherwise | type `/security-brief` — Claude won't start it on its own |
 
 If typing a command says it isn't found, add the plugin name: `/ship-kit:next-task`.
 

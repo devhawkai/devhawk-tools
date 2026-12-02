@@ -1,14 +1,10 @@
 ---
 name: asana-bootstrap
-description: >
-  Create a new Asana project with Fraction standards applied up front — required
-  admins, the 8 custom fields (incl. Theme + Feature), 8 sections (INBOX→DONE),
-  metadata, an initial Release option, and an optional EPIC scaffold (top-level
-  definition cards). The creation-time inverse of `asana-hygiene`. Triggers on
-  "create an Asana project/board", "set up an Asana board", "new Asana project",
-  "bootstrap Asana". NOT for full DevHawk bootstrap (use `bootstrap`), adding
-  cards (use `add-card`), or fixing an existing project (use `asana-hygiene`).
-
+description: >-
+  Create a new Asana project to Fraction standard: admins, the 8 custom fields, the 8 sections
+  from INBOX to DONE, metadata, a first Release option and an optional epic scaffold. Run
+  /asana-bootstrap.
+disable-model-invocation: true
 ---
 
 # Asana Bootstrap
@@ -16,6 +12,10 @@ description: >
 Stand up a new Asana project that's already compliant with `${CLAUDE_PLUGIN_ROOT}/skills/_shared/asana-conventions.md` — no follow-up hygiene pass required.
 
 The canonical rules live in `${CLAUDE_PLUGIN_ROOT}/skills/_shared/asana-conventions.md` and `${CLAUDE_PLUGIN_ROOT}/skills/asana-hygiene/SKILL.md`. This skill is the **creation-time enforcement layer for whole projects** — it doesn't duplicate the rules, it sequences the calls that apply them.
+
+Read raw like this, those files still carry the unexpanded plugin-root placeholder (a dollar sign and
+`CLAUDE_PLUGIN_ROOT` in braces); before running a command from one, write this plugin's root, the
+folder that holds `skills/`, in its place.
 
 ## Step 1: Gather inputs (ask once, batched)
 
@@ -245,7 +245,7 @@ When you mute, say so in the response so the user can adjust if they wanted the 
 
 ## When NOT to use this skill
 
-- **Full DevHawk product bootstrap** (code scaffold + GitHub repo + DO app + Asana project bundled): use `bootstrap` — that skill calls into this skill for the Asana-only piece but adds code + infra around it.
+- **Full DevHawk product bootstrap** (code scaffold + GitHub repo + DO app + Asana project bundled): use `/bootstrap` — it creates the Asana project in its own phase 4 (it does not call this skill) and adds code + infra around it.
 - **Existing project needs cleanup**: use `asana-hygiene` — same rules, applied retroactively.
 - **Adding one card to an existing project**: use `add-card` — narrower, faster.
 - **Renaming / archiving / merging existing projects**: use `asana-hygiene` Step 8 reconciliation rules + manual MCP calls.

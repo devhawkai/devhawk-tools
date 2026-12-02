@@ -1,13 +1,9 @@
 ---
 name: milestone-mapper
-description: >
-  Generate a standalone HTML milestone progress tracker for a client or internal project.
-  Produces a self-contained file with: Release Notes (what shipped), Gantt progress view,
-  priority roadmap, on the radar, and blocked items. Reads the project board — Asana or
-  Linear — and, where connected, Fireflies meeting transcripts. Triggers on phrases
-  like "milestone tracker", "milestone map", "create a milestone progress page", "build a
-  status tracker", or "generate a gantt". NOT for changing the board — this skill only
-  READS; use add-card / add-comment to write. NOT for a per-card status reply.
+description: >-
+  Generate a standalone HTML milestone tracker for a project (release notes, Gantt progress,
+  roadmap, radar and blocked items) from the board and meeting transcripts. Read-only. Use for
+  "milestone tracker", "milestone map", "build a status tracker", "generate a gantt".
 ---
 
 # Milestone Mapper
@@ -22,6 +18,11 @@ Generate a standalone HTML milestone tracker — a client-facing or internal sta
 The output is a single self-contained HTML file. No external dependencies. Served locally via `node ${CLAUDE_PLUGIN_ROOT}/skills/_shared/pm-python.mjs -m http.server 8080` or pushed to a GitHub repo.
 
 ---
+
+## Not for
+
+- Changing the board: this skill only reads. Use `add-card` / `add-comment` to write.
+- A per-card status reply.
 
 ## Phase 1: Discovery
 

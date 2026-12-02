@@ -1,13 +1,8 @@
 ---
 name: feature-build
-description: >
-  Guides implementation of a feature or user story on a DevHawk project.
-  Use when building a specific feature, implementing a story from the backlog,
-  or adding new functionality. Triggers on phrases like "build [feature]",
-  "implement [story]", "add [capability]", "work on E2-S3", or any request
-  to implement application functionality. Ensures code follows stack conventions
-  and includes tests.
-
+description: >-
+  Implement a feature or user story on a DevHawk project to the stack's conventions, with a check
+  after each step and tests. Use for "build [feature]", "implement [story]", "work on E2-S3".
 ---
 
 # Feature Build Guide

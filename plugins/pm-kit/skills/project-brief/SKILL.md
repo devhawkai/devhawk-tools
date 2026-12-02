@@ -1,14 +1,9 @@
 ---
 name: project-brief
-description: >
-  Writes or refreshes the project brief at the top of an Asana board's Agendas page tab: a
-  five-minute read for a CEO (the client's or ours) on what the project is trying to achieve
-  and what is in motion to get there. Built from the tracker roadmap plus the live board, in
-  the shape of `_templates/project-brief.md`. Triggers on "project brief <project>", "overview
-  for <project>", "refresh the brief", "update the overview", and the offer at the end of
-  `tracker-hygiene`. Output is a local HTML file plus, on refresh, a list of line changes;
-  the user updates the page by hand. Nothing is posted. NOT for vision docs or one-pagers (use
-  planning-docs) and NOT for agendas (use agenda).
+description: >-
+  Write or refresh the CEO-level project brief for an Asana board's Agendas tab from the tracker
+  roadmap and the live board, as a local HTML file; nothing is posted. Use for "project brief
+  <project>", "refresh the brief", "overview for <project>".
 ---
 
 # project-brief
@@ -24,6 +19,11 @@ user updates the page by hand; this skill never reads or writes it.
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/_shared/project-folder.md` first: where the folder is, the
 templates, voice, and the rules every folder skill keeps.
+
+## Not for
+
+- Vision docs or one-pagers: that is `planning-docs`.
+- Agendas: that is `agenda`.
 
 ## Inputs
 - **project key**. One folder under `projects/`. Never two, never another project's files.

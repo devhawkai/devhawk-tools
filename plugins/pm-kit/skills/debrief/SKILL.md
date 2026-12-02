@@ -1,16 +1,9 @@
 ---
 name: debrief
-description: >
-  The board half of a processed call. Reads the meeting file `meeting-processor` wrote,
-  diffs its Board Actionables against the project's board, drafts every proposed card,
-  comment and move in chat for approval, creates approved cards through `card-writer` and
-  `add-card`, then rewrites the meeting file's Board Actionables with their cards, keeps the
-  tracker's Blockers current, and ends with a reconciliation table re-read from the board.
-  Works on any board pm-kit can reach (Asana, Linear). Triggers on "debrief the call",
-  "debrief <meeting file>", "/debrief <project>", "reconcile the board", "what came out of
-  the <project> call", "action items from today's call", "post-meeting debrief". NOT for
-  turning a transcript into a meeting file (that is `meeting-processor`, which offers this at
-  the end) and NOT for agendas (use `agenda`).
+description: >-
+  The board half of a processed call: diff the meeting file's Board Actionables against the board,
+  draft cards, comments and moves for approval, apply them and reconcile. Use for "debrief the
+  call", "/debrief <project>", "action items from today's call", "reconcile the board".
 ---
 
 # debrief
@@ -30,6 +23,11 @@ row grammar, board sections, and the rules every folder skill keeps.
    dropped by the user with a reason. None survives as a verbal-only commitment.
 3. **End with the reconciliation table**, re-read from the board. A debrief without it is not
    done.
+
+## Not for
+
+- Turning a transcript into a meeting file: that is `meeting-processor`, which offers this at the end.
+- Agendas: that is `agenda`.
 
 ## Inputs
 

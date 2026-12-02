@@ -1,13 +1,9 @@
 ---
 name: tracker-hygiene
-description: >
-  Triage a project tracker against its own roadmap. Every open question, action, blocker,
-  assumption, and decision must serve a step in "Where we are → where we're going"; rows that
-  serve none are parked in the log, or the roadmap grows a step. Also clears rows the board
-  has answered and folds the Files Index to one line per folder. Nothing is deleted; every
-  removal is a log row with a reason. Triggers on "tracker hygiene", "tracker-hygiene <project>", "sweep <project>", "triage the tracker",
-  "clean up the <project> tracker", "eviction pass", "Friday pass", and at the end of every
-  `debrief` run. Reads the board; never writes to it.
+description: >-
+  Triage a project tracker against its own roadmap: park rows that serve no roadmap step, clear
+  rows the board has answered, fold the files index, and log every removal. Use for "tracker
+  hygiene", "sweep <project>", "triage the tracker", and after every debrief.
 ---
 
 # tracker-hygiene

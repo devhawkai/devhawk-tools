@@ -1,15 +1,9 @@
 ---
 name: pr-review
-description: >
-  Review a pull request — current branch, a specific PR number, multiple PR
-  numbers, or all open PRs. Runs lint + typecheck, `node ${CLAUDE_PLUGIN_ROOT}/skills/_shared/pr-audit.mjs`
-  deterministic checks, the /code-review plugin, and a DevHawk convention
-  audit at 75% confidence. Posts each activity as a GitHub PR comment and
-  offers to apply fixes. Triggers on "review this PR", "review my changes",
-  "pr review", "review pr", "review #123", "review open prs", "code review",
-  "review before merge", "check this branch", or any request to review
-  pending or open changes.
-
+description: >-
+  Review pull requests (the current branch, PR numbers or all open PRs) with lint and typecheck,
+  deterministic convention checks, the /code-review plugin and a DevHawk convention audit, posting
+  each as a PR comment. Use for "review PR #123", "pr review", "review open prs".
 ---
 
 # PR Review
@@ -19,6 +13,10 @@ Five activities in sequence. Each posts a PR comment so the review trail is visi
 > For scheduled background reviews, see the `pr-watch` skill — it wraps this
 > skill with fingerprint-based change detection and quiet-by-default
 > notification, designed for `/loop 30m /pr-watch` runs.
+
+## Not for
+
+- A quick correctness review of local, uncommitted changes with no PR: that is the built-in `/code-review`. This skill runs it as one of its activities.
 
 ## Mode detection
 

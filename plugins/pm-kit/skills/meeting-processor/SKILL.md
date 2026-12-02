@@ -1,13 +1,10 @@
 ---
 name: meeting-processor
-description: >
-  Turn one call transcript into a meeting file inside the project folder (signal on top,
-  verbatim transcript below), plus tracker rows and a log entry. Use when the user hands over a
-  transcript and says "process this call", "process the <project> call", "meeting processor", "file this
-  meeting", "write up the <date> call", or drops a transcript .md at session start. Ends by
-  offering the `debrief` skill for the board half. NOT for agendas (use `agenda`) and
-  NOT for writing to Asana (that is `debrief`). Never rewrites transcript text; the
-  transcript is moved with code only.
+description: >-
+  Turn one call transcript into a meeting file in the project folder (signal on top, verbatim
+  transcript below) plus tracker rows and a log entry, then offer debrief. Use for "process this
+  call", "process the <project> call", "file this meeting", or a transcript dropped in at session
+  start.
 ---
 
 # meeting-processor
@@ -20,6 +17,11 @@ templates, the row grammar, and the rules every folder skill keeps.
 
 Read `references/signal-style-guide.md` (beside this file) before writing any Decisions, Open Questions,
 Observations, Non-Board Actionables, Board Actionables, or Key Quotes. It sets the bar.
+
+## Not for
+
+- Agendas: that is `agenda`.
+- Writing to the board: that is `debrief`.
 
 ## Inputs
 

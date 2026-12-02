@@ -1,14 +1,9 @@
 ---
 name: test-run
-description: >
-  Run this repo's tests locally and report a one-page summary — unit, api
-  (integration), and e2e (Playwright). Detects the right command per suite,
-  names what is blocking a run BEFORE starting it (database down, dev server not
-  started, browsers not installed), and writes a concise results document.
-  Browser suites run HEADLESS by default and say so; pass --headed to watch.
-  Triggers on "run the tests", "run unit tests", "run e2e", "test this repo",
-  "test-run", "are the tests passing", or any ad-hoc request to execute tests.
-
+description: >-
+  Run this repo's unit, api (integration) and e2e suites locally, name blockers before starting,
+  and write a one-page results summary; browser suites run headless unless --headed. Use for "run
+  the tests", "run e2e", "are the tests passing", "test-run".
 ---
 
 # Test Run

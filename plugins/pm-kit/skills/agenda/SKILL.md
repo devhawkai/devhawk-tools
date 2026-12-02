@@ -1,15 +1,9 @@
 ---
 name: agenda
-description: >
-  Draft a tight, owner-tagged agenda for a project's next call, led by a stack-ranked
-  Priorities (as of M/D) recap, then short bullets ordered client action items → pressing →
-  outages → carry-over → upcoming meetings. Reads the project folder (tracker, recent meeting
-  files, the last agenda) and the board; works on any board pm-kit can reach. Saves the final
-  agenda to the folder and counts each open question it carried (`raised:`). Output stays in
-  chat; you send it. Triggers on "/agenda <project>", "agenda for today's call", "set the table
-  for this week", "prep the <project> meeting", "week-ahead agenda", "priorities recap". NOT for
-  processing a call afterwards (`meeting-processor`, then `debrief`) and NOT for a status page
-  (use milestone-mapper).
+description: >-
+  Draft an owner-tagged agenda for a project's next call, led by a ranked Priorities recap, from
+  the project folder and the board, and save it to the folder. Use for "/agenda <project>",
+  "agenda for today's call", "prep the <project> meeting".
 ---
 
 # agenda
@@ -22,6 +16,11 @@ row grammar, and the rules every folder skill keeps.
 
 A weekly "set the table" request covers **all** of the previous week's calls for the project,
 not only the most recent one.
+
+## Not for
+
+- Processing a call afterwards: that is `meeting-processor`, then `debrief`.
+- A status page: that is `milestone-mapper`.
 
 ## Step 1: Gather
 

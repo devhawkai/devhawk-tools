@@ -1,14 +1,9 @@
 ---
 name: add-comment
-description: >
-  Post a comment on a PM card (Asana / Linear / Jira), converting
-  Markdown or plain text into the format each system accepts — Asana's narrow
-  HTML allowlist is validated before the call so you never hit a silent 400.
-  Triggers on "comment on card X", "add a comment", "leave a note on the
-  ticket", "reply on the card", "post update to <card>", "@mention <person> on
-  <card>". NOT for project status updates, editing a card's description, or bulk
-  commenting (loop with notifications muted).
-
+description: >-
+  Post a comment on an Asana, Linear or Jira card, converting Markdown into the format each
+  accepts; Asana's HTML allowlist is validated first, so there is no silent 400. Use for "comment
+  on card X", "reply on the card", "@mention <person> on <card>".
 ---
 
 # Add Comment

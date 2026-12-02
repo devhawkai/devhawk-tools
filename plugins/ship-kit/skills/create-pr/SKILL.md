@@ -1,11 +1,9 @@
 ---
 name: create-pr
-description: >
-  Create a pull request for the current branch. Targets the repo's configured
-  default branch, rebases from it first, then creates the PR via gh.
-  Triggers on "create pr", "open pr", "submit pr", "make a pr", "pull request",
-  "push and pr", "draft pr", "wip pr", or any request to create a pull request.
-
+description: >-
+  Open a pull request for the current branch: target the repo's default branch, rebase from it
+  first, then create the PR with gh. Use for "create pr", "open a pr", "make a pr", "push and pr",
+  "draft pr". Mentioning a pull request in passing is not a request to open one.
 ---
 
 # Create PR

@@ -1,13 +1,9 @@
 ---
 name: pm-setup
 description: >-
-  ASANA-DIRECT setup — install pm-kit's Python runtime and authenticate with YOUR
-  OWN Asana account. Creates a virtualenv at ~/.devhawk/pm, installs the MCP SDK,
-  and walks the Asana OAuth flow (or accepts a PAT). Needed for asana-bootstrap
-  and asana-hygiene, and for working any Asana board directly. Run this whenever a
-  skill reports "no Asana credential", "the mcp package is missing", or the Asana
-  MCP server fails to start. Triggers on "connect Asana", "authenticate Asana",
-  "asana not connected", "install the PM tools", "/pm-setup".
+  ASANA-DIRECT setup: install pm-kit's Python runtime and sign in with your own Asana account. Run
+  /pm-setup when a skill reports no Asana credential or the Asana MCP server fails to start.
+disable-model-invocation: true
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/pm-setup.sh:*)
 ---
 

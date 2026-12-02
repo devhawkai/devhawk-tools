@@ -1,17 +1,10 @@
 ---
 name: project-planner
-description: >
-  A collaborative planning partner for taking a project from raw idea to shippable
-  initiative, across the ten-phase planning lifecycle (setup, prior art, problem framing,
-  technical discovery, solution exploration, vision doc, estimation, consolidation, artifact
-  updates, tactical documentation). Keeps `projects/<key>/_project-tracker.md` current across
-  sessions. Use when the user says "plan <project>", "pick up <project>", references a project
-  folder and wants to advance planning, mentions a phase by name ("problem framing",
-  "technical discovery", "solution exploration"), asks what's missing or what's next on a
-  project, or wants to think through a feature or initiative end-to-end. Also triggers when a
-  project has an Asana/Linear board and history but no tracker yet ("someone else has been
-  running this", "we inherited this project"). Do NOT trigger for casual uses of "plan" (like
-  "plan my day"), simple formatting requests, or card generation (use card-writer for that).
+description: >-
+  A planning partner that takes a project from raw idea to shippable initiative through a
+  ten-phase lifecycle, keeping projects/<key>/_project-tracker.md current. Use for "plan
+  <project>", "pick up <project>", "what's missing on <project>", a planning phase by name, or an
+  inherited project with no tracker.
 ---
 
 # project-planner
@@ -22,6 +15,12 @@ honest.
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/_shared/project-folder.md` first: where the folder is, the
 templates, the row grammar, voice, and the rules every folder skill keeps.
+
+## Not for
+
+- Casual uses of "plan", like planning a day.
+- Simple formatting requests.
+- Card generation: that is `card-writer`.
 
 ## First Contact
 

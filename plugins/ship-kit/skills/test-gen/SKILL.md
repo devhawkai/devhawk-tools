@@ -1,13 +1,9 @@
 ---
 name: test-gen
-description: >
-  Generate and run tests for recently written feature code. Writes one test per
-  acceptance criterion of the active card, then reads the diff, categorizes
-  changes, and produces unit tests (Vitest), integration tests (Vitest + DB),
-  and E2E tests (Playwright) following DevHawk conventions.
-  Triggers on "write tests", "generate tests", "test this feature", "qa",
-  "add tests", "test-gen", or any request to create tests for recent work.
-
+description: >-
+  Write tests for recently written feature code: one per acceptance criterion of the active card,
+  plus unit, integration and Playwright e2e tests for the diff, to DevHawk conventions. Use for
+  "write tests", "generate tests", "add tests", "test-gen".
 ---
 
 # Test Generation

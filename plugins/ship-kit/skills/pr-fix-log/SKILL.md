@@ -1,18 +1,9 @@
 ---
 name: pr-fix-log
-description: >
-  Append a plain-language entry to a repo's PR fix log (docs/pr-fix-log.md) when
-  reviewing a pull request. OPT-IN — applies only to repos that already maintain
-  that log (the file exists), or when the user explicitly asks to "document this
-  PR", "log the PR review", or "update the PR fix log". Do nothing on repos that
-  don't keep a PR fix log. As the closing step of a PR review (pr-review /
-  code-review / reviewing-and-fixing a teammate's PR), reads the PR's existing
-  comment + review trail and writes one entry: PR number, submitter, title,
-  description, then an issue→fix table (or "Clean"). Documents only the project's
-  human contributors — skips bots (dependabot / any app/* author) and release-cut
-  PRs. Enforces the base-branch rule: any non-release PR targeting the deploy
-  branch (e.g. main) instead of the integration branch (e.g. staging) is a
-  finding — retarget it and record it.
+description: >-
+  Append a plain-language entry to docs/pr-fix-log.md while reviewing a PR, only in repos that
+  already keep that file or when asked to "log the PR review" or "update the PR fix log". Records
+  the issue-to-fix trail for human contributors and flags PRs aimed at the deploy branch.
 ---
 
 # PR Fix Log

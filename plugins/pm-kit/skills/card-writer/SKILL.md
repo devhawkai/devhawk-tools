@@ -1,12 +1,9 @@
 ---
 name: card-writer
-description: >
-  Drafts an Asana/Linear card body from a tracker decision or planning doc, using
-  `_templates/card-body.md` exactly, then hands off to pm-kit `add-card` on the user's OK. Use
-  when the user says "write the card for X", "turn this decision into a card", "draft a ticket
-  for X", or project-planner/planning-docs reaches a point where work needs to go on the
-  board. Task cards only for now — epic/initiative shapes are deferred. Do NOT call raw
-  Asana/Linear create tools directly; always route through pm-kit `add-card`.
+description: >-
+  Draft a card body from a tracker decision or planning doc using _templates/card-body.md, then
+  hand it to add-card on the user's OK. Use for "write the card for X", "turn this decision into a
+  card", or when project-planner or planning-docs reach work for the board.
 ---
 
 # card-writer

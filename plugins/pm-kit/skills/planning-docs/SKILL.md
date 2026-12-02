@@ -1,14 +1,9 @@
 ---
 name: planning-docs
-description: >
-  Writes project planning documents — vision docs, one-pagers, technical briefs, and decision
-  docs — with an outline-first workflow and a structured rejection protocol. Use when the user
-  asks to write, draft, or create a planning document, says "vision doc", "one-pager",
-  "technical brief", or "decision doc", wants a project's vision or rationale written up for
-  stakeholders, asks to "write up" findings from planning, needs a document shaped for a
-  specific audience (team, client, dev), or when project-planner hands off document
-  generation. Do NOT trigger for Asana/Linear cards (use card-writer), generic document
-  editing, or non-planning content.
+description: >-
+  Write project planning documents (vision docs, one-pagers, technical briefs, decision docs)
+  outline first and shaped for their audience. Use for "vision doc", "one-pager", "technical
+  brief", "decision doc", or when project-planner hands off a document.
 ---
 
 # planning-docs
@@ -18,6 +13,11 @@ document is needed. This skill handles the writing.
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/_shared/project-folder.md` first: where the folder is, the
 templates, the row grammar, voice, and the rules every folder skill keeps.
+
+## Not for
+
+- Asana or Linear cards: that is `card-writer`.
+- Generic document editing or non-planning content.
 
 ## Steps
 

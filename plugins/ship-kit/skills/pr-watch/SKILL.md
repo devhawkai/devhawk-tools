@@ -1,14 +1,9 @@
 ---
 name: pr-watch
-description: >
-  Background PR watcher. One tick per invocation: list open PRs, skip ones
-  whose fingerprint (HEAD SHA + review decision + mergeable + checks + unresolved
-  threads) hasn't changed since the last tick, surface the rest. Notifies only
-  for actionable states (READY to merge, ISSUES, FIXABLE) — clean reviews stay
-  silent. Designed to run on a `/loop 30m /pr-watch` cadence so you only hear
-  about PRs that actually need attention. Triggers on "pr-watch", "watch open
-  prs", "check pr status", "any prs ready", "monitor prs".
-
+description: >-
+  One tick of a background PR watcher: list open PRs, skip those unchanged since the last tick,
+  and surface only the actionable ones (ready, issues, fixable). Built for "/loop 30m /pr-watch".
+  Use for "pr-watch", "watch open prs", "any prs ready".
 ---
 
 # PR Watch

@@ -1,12 +1,9 @@
 ---
 name: next-task
-description: >
-  Pick the next task from the project's PM system (Asana, Jira, Linear via MCP,
-  or local backlog.md), assign it, create a branch, show an implementation plan,
-  and start building after approval. Triggers on "what's next", "next task",
-  "pick a task", "what should I work on", "grab a card", or any request to find
-  and start the next piece of work.
-
+description: >-
+  Pick the next task from the PM system (Asana, Jira, Linear or backlog.md), assign it, branch,
+  show a plan and start building after approval. Use for "what's next", "next task", "pick a
+  task", "grab a card".
 ---
 
 # Next Task

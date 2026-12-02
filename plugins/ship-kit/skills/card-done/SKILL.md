@@ -1,11 +1,10 @@
 ---
 name: card-done
-description: >
-  Close out the active PM card after a PR is merged. Moves the card to
-  Done/Ready for Test, posts a summary comment with PR details and review
-  feedback, and clears the work context. Triggers on "merged", "PR approved",
-  "done with this card", "card done", "close this card", "task complete".
-
+description: >-
+  Close out the active PM card after its PR merges: move it to Done or Ready for Test, post a
+  summary comment with PR details and review feedback, and clear the work context. Use only when
+  asked to close the card: "card done", "close this card", "done with this card". A merge or
+  approval alone is not that request.
 ---
 
 # Card Done

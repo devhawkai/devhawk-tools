@@ -1,13 +1,9 @@
 ---
 name: board-triage
-description: >
-  Clean up an Asana board's INBOX, BACKLOG and NEEDS_DECISION so it shows only
-  vetted work: find cards nobody has committed to (stale, duplicates, already
-  covered by a finished card, decisions nobody answered), flag them, and move
-  the ones a person approves to the PARKED section, where they stay captured
-  and searchable. Triggers on "triage the board", "clean up the inbox", "clean
-  up the backlog", "park stale cards", "board triage", "what can we park".
-
+description: >-
+  Park the uncommitted cards on an Asana board: find stale, duplicate, already-done and
+  unanswered-decision cards in INBOX, BACKLOG and NEEDS_DECISION, and move the ones a person
+  approves to PARKED. Use for "triage the board", "park stale cards", "what can we park".
 ---
 
 # Board triage

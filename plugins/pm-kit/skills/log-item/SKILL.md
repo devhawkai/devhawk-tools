@@ -1,6 +1,9 @@
 ---
 name: log-item
-description: Land a pasted Slack thread, email, call note, or stray thought into the right project folder's tracker and log — "log this", "note this", "file this", "this is worth noting", "put this somewhere". Picks the project, writes the tracker rows (question / action / decision / assumption) and one log entry. Never invents details; never writes to a board or repo.
+description: >-
+  File a pasted Slack thread, email, call note or stray thought into the right project folder's
+  tracker and log; never writes to a board or repo. Use for "log this", "file this to <project>",
+  "put this in the <project> tracker".
 ---
 
 # log-item

@@ -1,14 +1,9 @@
 ---
 name: asana-hygiene
-description: >
-  Audit and fix an Asana project against Fraction best practices — missing
-  custom fields (incl. Theme + Feature), subtasks that need elevating to
-  top-level (flat-task model), orphaned tasks, missing admins,
-  unestimated/vague/empty cards, non-standard sections, stale INBOX. Auto-fixes
-  what it can and reports the rest; can enrich the backlog from
-  transcripts/emails/chat. Triggers on "clean up asana", "audit project", "fix
-  asana board", "standardize project", "asana hygiene", "enrich backlog".
-
+description: >-
+  Audit and fix an Asana project against Fraction standards (custom fields, flat tasks, orphans,
+  admins, vague or empty cards, sections, stale INBOX), and enrich the backlog from transcripts or
+  chat. Use for "asana hygiene", "fix the asana board", "audit the project", "enrich the backlog".
 ---
 
 # Asana Hygiene

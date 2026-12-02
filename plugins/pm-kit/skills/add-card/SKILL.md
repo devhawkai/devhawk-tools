@@ -1,16 +1,10 @@
 ---
 name: add-card
-description: >
-  REQUIRED for any single-card creation in an existing PM project — do NOT call
-  PM MCP `create_task*` / `create_story` / `create_issue` directly; invoke this
-  so hygiene + audit attribution are applied. Creates one Asana/Linear
-  card in INBOX (unvalidated idea) or BACKLOG (validated), top-level with a
-  Feature (the epic it supports), source attribution, standard fields, and a
-  `devhawk:add-card` marker — never a subtask. Triggers on "add a
-  ticket/card/task/story/issue", "new card", "log a bug", "open an issue",
-  "track this", "park this idea", "PM mentioned". NOT for bulk imports (use
-  asana-hygiene) or new-project setup (use bootstrap).
-
+description: >-
+  Create one Asana or Linear card the right way (INBOX or BACKLOG, a Feature, standard fields,
+  duplicate check, source attribution); required instead of calling a PM tool's create directly.
+  Use for "add a card", "add a ticket", "log a bug", "track this", "park this idea". A new project
+  is asana-bootstrap.
 ---
 
 # Add Card
@@ -18,6 +12,10 @@ description: >
 Create a single PM card with all hygiene rules baked in. Mirror of how `asana-hygiene` would back-fill — but at *creation time* so the card is born clean.
 
 The canonical hygiene rules live in `${CLAUDE_PLUGIN_ROOT}/skills/_shared/asana-conventions.md` and `${CLAUDE_PLUGIN_ROOT}/skills/asana-hygiene/SKILL.md`. This skill is the **creation-time enforcement layer** — don't duplicate the rules here, reference them.
+
+Read raw like this, those files still carry the unexpanded plugin-root placeholder (a dollar sign and
+`CLAUDE_PLUGIN_ROOT` in braces); before running a command from one, write this plugin's root, the
+folder that holds `skills/`, in its place.
 
 > **Which tools.** Read `${CLAUDE_PLUGIN_ROOT}/skills/_shared/board-surface.md` before
 > Step 1 — it maps each capability below to a tool.
@@ -252,6 +250,9 @@ This skill is the **card-level enforcement layer**. It assumes the project itsel
 
 ## When NOT to use this skill
 
+This skill is required for every single-card create: never call a PM MCP's raw `create_task*` /
+`create_story` / `create_issue` in its place. It is the wrong skill for:
+
 - **Bulk imports** (>3 cards from one source): use `asana-hygiene` Step 7 enrichment workflow instead — same rules but optimized for batch.
-- **New project setup**: use `bootstrap` — that skill creates the EPICs + initial backlog as one connected scaffold.
+- **New project setup**: use `/asana-bootstrap` — it creates the project to standard, with an optional EPIC scaffold.
 - **Card editing** (rename, re-parent, fill description on existing card): not this skill — see `asana-hygiene` source-attribution rules for those operations.
