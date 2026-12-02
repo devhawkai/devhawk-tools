@@ -1,8 +1,8 @@
 ---
 name: asana-hygiene
 description: >-
-  Audit and fix an Asana project against Fraction standards (custom fields, flat tasks, orphans,
-  admins, vague or empty cards, sections, stale INBOX), and enrich the backlog from transcripts or
+  Audit and fix an Asana project's shape against Fraction standards (custom fields, flat tasks,
+  orphans, admins, vague or empty cards, sections), and enrich the backlog from transcripts or
   chat. Use for "asana hygiene", "fix the asana board", "audit the project", "enrich the backlog".
 ---
 
@@ -113,7 +113,7 @@ The flow has three pre-WIP stages, each with a different bar:
 
 **Promotion gate**: moving a task out of INBOX requires a stakeholder discussion comment on the card recording the conversation that validated it. Format: `Stakeholder discussion YYYY-MM-DD with @<person> — accepted as scoped. <one-line outcome>`. This extends the Step 7 source-attribution rule into a workflow gate. If stakeholders rejected the item, close it (don't move to BACKLOG); the discussion comment + closed status is the audit trail.
 
-**Stale INBOX**: items unmoved for >30 days are flagged. Promote, reject, or explicitly defer — INBOX-as-graveyard defeats the point.
+**Stale INBOX**: items unmoved for >30 days are flagged. Promote, reject, or explicitly defer — INBOX-as-graveyard defeats the point. Parking what nobody committed to is `board-triage`'s job, not this skill's: report the stale count and offer it.
 
 ### BACKLOG → TODO refinement criteria
 
@@ -159,7 +159,7 @@ The **Sprint** multi_enum field (GID from `requiredFields` in `~/.devhawk/pm/wor
 ## Step 6: Backlog quality review
 
 Beyond the automated checks, review:
-- **Stale tasks:** incomplete tasks created >90 days ago with no updates. Ask: "Still relevant or should we archive?"
+- **Stale tasks:** incomplete tasks created >90 days ago with no updates. Report them and offer `board-triage`, which flags and parks them with a person's approval; don't park or archive them here.
 - **Missing acceptance criteria:** stories with descriptions but no checklist of what "done" looks like. Propose criteria from the description.
 - **Epic balance:** are all tasks stuffed under one `Feature`? Propose splitting into distinct Features.
 - **Context from external sources:** if the builder mentions meeting notes, transcripts, PRDs, or Slack threads — read them and update task descriptions with actionable details.

@@ -1,9 +1,10 @@
 ---
 name: board-triage
 description: >-
-  Park the uncommitted cards on an Asana board: find stale, duplicate, already-done and
+  Park the cards nobody committed to on an Asana board: flag stale, duplicate, already-done and
   unanswered-decision cards in INBOX, BACKLOG and NEEDS_DECISION, and move the ones a person
-  approves to PARKED. Use for "triage the board", "park stale cards", "what can we park".
+  approves to PARKED. Only parks; fixing the board's shape is asana-hygiene. Use for "triage the board",
+  "board triage", "park stale cards", "what can we park".
 ---
 
 # Board triage
