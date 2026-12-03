@@ -1,6 +1,6 @@
 # Project brief template
 
-*Filled by pm-kit's `project-brief` skill. Lives at the top of the board's Agendas page tab, above a divider; old agendas sit below it and are never touched. Reader: a CEO (theirs or ours) with five minutes. Everyone on the board can see it, client included, so it is written for both sides at once. Built from an initiative's shape (goal, success, scope) and the tracker roadmap (the road). Read `_me/voice.md` first.*
+*Filled by plan-kit's `project-brief` skill. Lives at the top of the board's Agendas page tab, above a divider; old agendas sit below it and are never touched. Reader: a CEO (theirs or ours) with five minutes. Everyone on the board can see it, client included, so it is written for both sides at once. Built from an initiative's shape (goal, success, scope) and the tracker roadmap (the road). Read `_me/voice.md` first.*
 
 ## Rules
 - About 500 words. Fixed section order. A section with nothing real in it is left out, except the goal and the road.

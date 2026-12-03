@@ -13,10 +13,14 @@ commands are listed so you know what's possible.
 | `/add-comment` | Posts a properly formatted comment on a card, including @mentions | "comment on the login card that the fix is deployed", "tell @Sam on the export ticket that it's ready to test" |
 | `/asana-bootstrap` | Creates a **new** Asana project already set up the standard way (columns, fields, admins) | type `/asana-bootstrap` — Claude won't start it on its own |
 | `/asana-hygiene` | Checks an **existing** board against the standard and fixes what it can: missing fields, missing estimates, stale INBOX items, cards with no owner | "clean up the Website board", "audit the board" |
-| `/milestone-mapper` | Builds a one-page progress report (what shipped, what's next, what's blocked) as a web page you can share. Reads the board — changes nothing | "make a milestone tracker for Acme", "build a status page" |
+| `/card-writer` | Drafts the full text of a card from a decision or planning note, then creates it with `/add-card` once you say OK | "write the card for the export fix" |
+| `/board-triage` | Finds cards nobody has committed to (stale, duplicates, already done) and moves the ones you approve to PARKED | "what can we park?", "park stale cards" |
 | `/pm-setup` | One-time setup, and the first thing to run if Asana stops working | type `/pm-setup` — Claude won't start it on its own |
 
 If typing `/add-card` says the command isn't found, try `/pm-kit:add-card`.
+
+Meeting notes, agendas, planning and the milestone progress page are in
+[plan-kit](plan-kit.md).
 
 ---
 

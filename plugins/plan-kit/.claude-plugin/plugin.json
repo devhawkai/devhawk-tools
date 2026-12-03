@@ -1,0 +1,7 @@
+{
+  "name": "plan-kit",
+  "description": "Claude Code skills for the local project folder that sits beside a project board: plan a project from raw idea to shippable initiative, write planning docs (vision doc, one-pager, technical brief, decision doc), turn a call transcript into a meeting file, debrief the call onto the board, draft the next call's agenda, file stray notes into the tracker, triage the tracker against its roadmap, write a CEO-level project brief, and build a milestone tracker page. Reads the board live through whatever PM connection you have and writes to it only through pm-kit's add-card and add-comment, so install pm-kit alongside. Use for \"plan <project>\", \"process this call\", \"debrief the call\", \"agenda for today's call\", \"log this\", \"tracker hygiene\", \"vision doc\", \"milestone tracker\".",
+  "author": {
+    "name": "HireFraction"
+  }
+}

@@ -35,7 +35,7 @@
 #      this is a .ps1 file being executed.
 # ---------------------------------------------------------------------------
 #
-# Usage - sets up pm-kit and ship-kit from the public devhawk-tools marketplace:
+# Usage - sets up pm-kit, plan-kit and ship-kit from the public devhawk-tools marketplace:
 #   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/devhawkai/devhawk-tools/main/plugins/pm-kit/skills/_shared/factory-setup.ps1)))
 #
 #   .\factory-setup.ps1 -Check   # report state, change nothing
@@ -140,7 +140,7 @@ two: a Windows engineer and a WSL engineer must get the same factory.
 function Get-KitsForRole {
   param([Parameter(Mandatory)][string]$Name)
   switch ($Name) {
-    'local'    { @('pm-kit', 'ship-kit') }
+    'local'    { @('pm-kit', 'plan-kit', 'ship-kit') }
     default    { @() }
   }
 }
@@ -163,6 +163,7 @@ function Get-KitWindowsStatus {
   switch ($Kit) {
     'ship-kit'    { @{ State = 'ok';       Note = '' } }
     'pm-kit'      { @{ State = 'ok';       Note = '' } }
+    'plan-kit'    { @{ State = 'ok';       Note = '' } }
     default       { @{ State = 'ok';       Note = '' } }
   }
 }
@@ -477,9 +478,19 @@ function Invoke-PhaseMarketplace {
     return
   }
 
+  # Already added -> REFRESH it, don't just skip. The local copy is a clone made
+  # when it was first added; a kit published since (plan-kit, split out of
+  # pm-kit) is "not found in marketplace" until it is updated, so a re-run that
+  # skipped this would fail to install exactly the kit it was re-run for.
   $existing = & claude plugin marketplace list 2>&1 | Out-String
   if ($existing -match [regex]::Escape($script:MARKETPLACE_NAME)) {
-    Write-Ok "marketplace already added: $($script:MARKETPLACE)"
+    & claude plugin marketplace update $script:MARKETPLACE_NAME 2>&1 | Out-Null
+    if ($LASTEXITCODE -eq 0) {
+      Write-Ok "marketplace already added, refreshed: $($script:MARKETPLACE)"
+    } else {
+      Write-Warn "marketplace already added, but could not refresh it: $($script:MARKETPLACE)"
+      Write-Say "a kit added since it was cloned may then not install; run: claude plugin marketplace update $($script:MARKETPLACE_NAME)"
+    }
     return
   }
 
@@ -607,7 +618,7 @@ function Show-State {
     Write-Host ''
     Write-Host '  Plugins' -ForegroundColor White
     $list = & claude plugin list 2>&1 | Out-String
-    foreach ($k in @('pm-kit', 'ship-kit')) {
+    foreach ($k in @('pm-kit', 'plan-kit', 'ship-kit')) {
       if ($list -match [regex]::Escape($k)) {
         $s = Get-KitWindowsStatus $k
         if ($s.State -eq 'ok') { Write-Ok $k } else { Write-Warn "$k - $($s.Note)" }

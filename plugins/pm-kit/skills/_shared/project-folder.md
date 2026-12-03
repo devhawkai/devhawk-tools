@@ -43,7 +43,7 @@ folder to decide something about this one; read tracker summaries only.
 ## Templates
 
 `_templates/<name>` means: `<root>/_templates/<name>` if the user has one,
-else the copy shipped with pm-kit at
+else the copy shipped with this plugin at
 `${CLAUDE_PLUGIN_ROOT}/skills/_shared/project-folder/templates/<name>`.
 
 | Template | Used by |

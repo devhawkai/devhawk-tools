@@ -1,15 +1,16 @@
 # DevHawk Tools for Claude Code
 
-Two free add-ons ("plugins") for [Claude Code](https://claude.com/claude-code), Anthropic's AI
+Three free add-ons ("plugins") for [Claude Code](https://claude.com/claude-code), Anthropic's AI
 assistant that works in your terminal. Once installed, you ask Claude in plain English and it
 follows the right process for you.
 
 | Plugin | What it helps with | Say things like |
 |---|---|---|
-| **pm-kit** | Keeping an **Asana** project board tidy: adding cards the right way, commenting, setting up a new board, cleaning up an old one, building a progress page | "add a card for the login bug", "clean up the board", "make a milestone tracker" |
+| **pm-kit** | Keeping an **Asana** project board tidy: adding cards the right way, commenting, setting up a new board, cleaning up an old one | "add a card for the login bug", "clean up the board" |
+| **plan-kit** | The project notes beside your board: plan a project, turn call transcripts into meeting notes, update the board after a call, draft the next agenda, build a progress page. Works with pm-kit | "plan the Acme project", "process this call", "agenda for today's call", "make a milestone tracker" |
 | **ship-kit** | Building software with Claude: pick up the next task, write the code and tests, open a pull request on GitHub, review it, run the tests | "what's next?", "write tests for this", "create a PR", "run the tests" |
 
-You can install one or both. Everything runs on your own computer — there is no server to sign up
+Install the ones you need; plan-kit needs pm-kit alongside it. Everything runs on your own computer — there is no server to sign up
 for and nothing is sent to us.
 
 ---
@@ -19,7 +20,7 @@ for and nothing is sent to us.
 - **A computer running macOS, Windows 10/11, or Linux.**
 - **A Claude account that includes Claude Code** (for example Claude Pro or Max, or a Claude for
   Work plan).
-- **For pm-kit:** an Asana account.
+- **For pm-kit and plan-kit:** an Asana account (plan-kit also works with a Linear board).
 - **For ship-kit:** your project in a git repository, and a GitHub account if you want Claude to
   open and review pull requests.
 
@@ -40,6 +41,7 @@ Already have Claude Code? You can install the plugins directly. Start Claude Cod
 ```
 /plugin marketplace add devhawkai/devhawk-tools
 /plugin install pm-kit@devhawk-tools
+/plugin install plan-kit@devhawk-tools
 /plugin install ship-kit@devhawk-tools
 ```
 
@@ -49,6 +51,7 @@ each plugin needs.
 ## Using the plugins
 
 - [pm-kit — managing your Asana board](docs/pm-kit.md)
+- [plan-kit — project notes, meetings and agendas](docs/plan-kit.md)
 - [ship-kit — building and shipping code](docs/ship-kit.md)
 - [Something not working?](docs/troubleshooting.md)
 
@@ -61,6 +64,9 @@ New versions are published here regularly. To get them, start Claude Code and ty
 ```
 
 Then quit (`/exit`) and start Claude Code again.
+
+**Used meeting notes, agendas or milestone pages from pm-kit?** Those moved to plan-kit. Install it
+once to keep them: `/plugin install plan-kit@devhawk-tools`.
 
 **Coming from `pm-skills`?** This repository used to be called `fractionwork/pm-skills`. Switch
 over once:
@@ -75,6 +81,7 @@ over once:
 
 ```
 /plugin uninstall pm-kit@devhawk-tools
+/plugin uninstall plan-kit@devhawk-tools
 /plugin uninstall ship-kit@devhawk-tools
 /plugin marketplace remove devhawk-tools
 ```

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # devhawk-tools setup — one command from a bare machine to working Claude Code
-# plugins: pm-kit and ship-kit, from the public devhawk-tools marketplace.
+# plugins: pm-kit, plan-kit and ship-kit, from the public devhawk-tools marketplace.
 #
 # Installs the prerequisites (git, Node, Python, the GitHub CLI, Claude Code),
-# adds the marketplace, installs both plugins and builds pm-kit's Python
+# adds the marketplace, installs the plugins and builds pm-kit's Python
 # runtime, then offers two optional sign-ins: GitHub (for ship-kit's
 # pull-request skills) and an Asana personal access token (for pm-kit).
 #
@@ -505,7 +505,7 @@ find_python() {
 # what the setup guides pass); any other role is refused at startup.
 kits_for_role() {
   case "$1" in
-    local) echo "pm-kit ship-kit" ;;
+    local) echo "pm-kit plan-kit ship-kit" ;;
     *)     echo "" ;;
   esac
 }
@@ -562,7 +562,7 @@ report_state() {
       *)                        warn "devhawk-tools marketplace not added yet" ;;
     esac
     local p; p="$(claude plugin list 2>/dev/null | tr '\n' ' ')"
-    local k; for k in pm-kit ship-kit; do
+    local k; for k in pm-kit plan-kit ship-kit; do
       case " $p " in *"$k"*) ok "plugin: $k" ;; *) say "plugin: $k not installed" ;; esac
     done
   fi
@@ -851,9 +851,21 @@ phase_marketplace() {
   kits="$(kits_for_role "$ROLE")"
   source="$PUBLIC_MARKETPLACE"
 
+  # Already added → REFRESH it, don't just skip. The local copy is a clone made
+  # when it was first added; a kit published since (plan-kit, split out of
+  # pm-kit) is "not found in marketplace" until it is updated, so a re-run that
+  # skipped this would fail to install exactly the kit it was re-run for.
+  local name="${source##*/}"
   local existing; existing="$(claude plugin marketplace list 2>/dev/null)"
   case "$existing" in
-    *"${source##*/}"*) ok "marketplace already added: $source"; return 0 ;;
+    *"$name"*)
+      if claude plugin marketplace update "$name" >/dev/null 2>&1; then
+        ok "marketplace already added, refreshed: $source"
+      else
+        warn "marketplace already added, but could not refresh it: $source"
+        say "a kit added since it was cloned may then not install; run: claude plugin marketplace update $name"
+      fi
+      return 0 ;;
   esac
 
   if claude plugin marketplace add "$source" >/dev/null 2>&1; then
@@ -1074,7 +1086,7 @@ say "you will be asked for your password once, for system packages"
 
 prompt_role
 if [ -z "$(kits_for_role "$ROLE")" ]; then
-  echo "This installer sets up the public plugins (pm-kit, ship-kit) only. Fraction staff:" >&2
+  echo "This installer sets up the public plugins (pm-kit, plan-kit, ship-kit) only. Fraction staff:" >&2
   echo "use the setup guide in the internal repository." >&2
   exit 2
 fi

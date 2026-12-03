@@ -48,6 +48,10 @@ Add the marketplace first, then install:
 /plugin install pm-kit@devhawk-tools
 ```
 
+The same for `plan-kit@devhawk-tools` and `ship-kit@devhawk-tools`. A plugin that was published
+after you added the marketplace (plan-kit, for instance) isn't found until you refresh it:
+`/plugin marketplace update devhawk-tools`.
+
 If you used the old `pm-skills` name before, remove it first: `/plugin marketplace remove pm-skills`.
 
 **A command like `/add-card` isn't recognized**

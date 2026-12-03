@@ -5,7 +5,7 @@
 
 *Signal above the `## Full Transcript` line, verbatim transcript below it. Timestamps on each bullet point into the transcript.*
 
-<!-- Writer: the rules for each section live in pm-kit's
+<!-- Writer: the rules for each section live in plan-kit's
      skills/meeting-processor/references/signal-style-guide.md.
      Copy this file's headers and structure into a meeting file, never this comment
      or the italic notes under the section headers. -->

@@ -40,7 +40,7 @@ Paste this whole line:
 ```
 
 It installs everything the plugins need — Git for Windows, Node.js, Python, the GitHub tool, Claude
-Code itself — and then both plugins. Along the way:
+Code itself — and then the three plugins. Along the way:
 
 | You see | What to do |
 |---|---|
@@ -88,7 +88,7 @@ Start Claude Code in your project's folder (`cd` to the folder first) and try:
 - pm-kit: *"Add a card to the Website project for fixing the broken signup link"*
 - ship-kit: *"What should I work on next?"* or *"Run the tests"*
 
-Next: [using pm-kit](pm-kit.md) · [using ship-kit](ship-kit.md) ·
+Next: [using pm-kit](pm-kit.md) · [using plan-kit](plan-kit.md) · [using ship-kit](ship-kit.md) ·
 [something not working?](troubleshooting.md)
 
 ---
@@ -107,6 +107,7 @@ Next: [using pm-kit](pm-kit.md) · [using ship-kit](ship-kit.md) ·
    ```
    /plugin marketplace add devhawkai/devhawk-tools
    /plugin install pm-kit@devhawk-tools
+   /plugin install plan-kit@devhawk-tools
    /plugin install ship-kit@devhawk-tools
    ```
 6. Restart Claude Code and run `/pm-setup` for pm-kit. To use a token, add it to
