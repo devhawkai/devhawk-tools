@@ -27,7 +27,7 @@ node ${CLAUDE_PLUGIN_ROOT}/skills/_shared/pm-python.mjs asana_ops.py --hygiene <
 This runs the full audit and auto-fixes:
 - **Admins:** adds the admins configured under `requiredAdmins` in `~/.devhawk/pm/workspace.json` if missing
 - **Custom fields:** attaches 8 standard fields (Priority, Task Type, Story Points, Task Progress, Release, Sprint, Theme, Feature)
-- **Sections:** creates missing standard sections (INBOX → DONE)
+- **Sections:** creates missing standard sections (INBOX → PARKED), each in its standard place (after the nearest standard section the board already has), not at the end of the board. On a board set up before FACTORY TODO joined the standard, this is what adds it, right after TODO
 - **Asana's placeholder section:** every project is created with an auto-named section
   ("Untitled section"). It is removed when empty, and **flagged rather than deleted when it holds
   tasks** — deleting a section in Asana takes its tasks with it, and somebody may have been filing
@@ -44,7 +44,7 @@ This runs the full audit and auto-fixes:
 - **Missing Feature (excl. INBOX):** non-EPIC tasks with no `Feature` value. `Feature` is free-text and **per-project**, so hygiene **auto-fills only when the project already uses exactly one Feature** (unambiguous → blanks inherit it); with zero or multiple epics in play it reports for triage (the value is a judgement call). INBOX exempt — Feature is set at the INBOX → BACKLOG promotion.
 - **Missing Theme (excl. INBOX):** non-EPIC tasks with no `Theme` value. `Theme` is free-text and **per-project** (no shared enum), so hygiene **auto-fills only when the project already uses exactly one Theme** (unambiguous → blanks inherit it); with zero or multiple themes in play it reports for triage (the value is a judgement call). INBOX exempt.
 - **Subtasks present (flat-model violation):** reports any task that still has a parent, or still owns subtasks. Asana can't move a subtask between board sections, so these are stuck. Fix with `node ${CLAUDE_PLUGIN_ROOT}/skills/_shared/pm-python.mjs asana_ops.py --elevate-subtasks <PROJECT_GID>` (non-destructive — see `${CLAUDE_PLUGIN_ROOT}/skills/_shared/asana-conventions.md` → "Subtask elevation"). Also catches the dual state (member of a project *and* still parented).
-- **Non-standard sections:** reports any sections beyond the 8 standards (INBOX → DONE)
+- **Non-standard sections:** reports any sections beyond the 10 standards (INBOX → PARKED)
 
 ## Step 3: Manual follow-up
 

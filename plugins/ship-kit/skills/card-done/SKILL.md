@@ -52,7 +52,7 @@ gh api repos/{owner}/{repo}/pulls/{number}/comments --jq '.[] | "\(.path):\(.lin
 The post-merge transition is one of two (board convention — see pm-kit's `asana-conventions.md` if you need the full standard):
 
 - **DONE** — straight to done. Use when the project has no QA step or the user explicitly skips it for this card.
-- **READY FOR TESTING** — merge happened, but QA must validate before close. This is the default when a project uses the standard 8-section Asana flow (INBOX → BACKLOG → TODO → WIP → RFR → RFT → RFRel → DONE) or the equivalent Shortcut states.
+- **READY FOR TESTING** — merge happened, but QA must validate before close. This is the default when a project uses the standard Asana flow (INBOX → BACKLOG → TODO or FACTORY TODO → WIP → RFR → RFT → RFRel → DONE) or the equivalent Shortcut states.
 
 Decide via project shape + user intent:
 - If `READY FOR TESTING` exists in the project's sections / workflow states → default to RFT, ask the user if they want DONE instead.

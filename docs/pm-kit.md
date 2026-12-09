@@ -81,8 +81,10 @@ browser for its Client ID and secret, then the Asana sign-in. A token is simpler
 
 pm-kit works best on boards laid out the standard way:
 
-- **Columns (sections):** INBOX → BACKLOG → TODO → WIP → READY FOR REVIEW → READY FOR TESTING →
-  READY FOR RELEASE → DONE
+- **Columns (sections):** INBOX → BACKLOG → TODO → FACTORY TODO → WIP → READY FOR REVIEW →
+  READY FOR TESTING → READY FOR RELEASE → DONE → PARKED. FACTORY TODO is for boards an automated
+  build agent shares with people: it holds the ready cards the agent will build. Without one, leave
+  it empty.
 - **Fields:** Priority, Task Type, Story Points, Release, Sprint, Task Progress, Theme, Feature
 - **At least two project admins**, so a card never ends up with nobody responsible
 

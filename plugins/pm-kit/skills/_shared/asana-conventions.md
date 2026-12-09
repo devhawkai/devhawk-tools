@@ -48,6 +48,7 @@ Board-view projects use these columns in order:
 | INBOX | Raw requirements not yet discussed with stakeholders. Some will graduate to BACKLOG; some will be rejected. |
 | BACKLOG | Validated, unrefined, unassigned tasks — stakeholder buy-in confirmed but not yet ready to work. |
 | TODO | Refined and ready to start (active sprint only) |
+| FACTORY TODO | Where the factory files the cards it has moved to READY, so on a board people and the factory share, anyone can tell which ready cards the factory will build. It only shows that: the factory's intake gate decides what it takes, and moving a card in here by hand does not hand it to the factory. A board without this column still works; the factory files READY cards in TODO instead. |
 | WIP | Actively being worked on — **including a PR still in draft** |
 | READY FOR REVIEW | PR created **and out of draft**, awaiting a reviewer |
 | READY FOR TESTING | Code merged, needs QA |

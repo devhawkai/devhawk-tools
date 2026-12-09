@@ -884,11 +884,35 @@ def attach_file(task_gid, file_path, dry_run=False):
 def required_admins_map() -> dict:
     return {a["gid"]: a.get("name", a["gid"]) for a in required_admins() if a.get("gid")}
 STANDARD_SECTIONS = [
-    "INBOX", "BACKLOG", "TODO", "WIP", "READY FOR REVIEW",
+    "INBOX", "BACKLOG", "TODO",
+    # Where the factory files the cards it has moved to READY, so people on a
+    # mixed board can tell which TODO cards the factory will build. It only
+    # shows that: the factory's intake gate still decides what it takes, and a
+    # board without this column still works (the factory falls back to TODO).
+    "FACTORY TODO",
+    "WIP", "READY FOR REVIEW",
     "READY FOR TESTING", "READY FOR RELEASE", "DONE",
     # Captured-but-not-vetted requests, out of INBOX/BACKLOG (board triage).
     "PARKED",
 ]
+
+
+def standard_section_body(name, section_gids):
+    """POST /projects/{gid}/sections body that puts standard section `name` in
+    its standard place: after the nearest earlier standard section the board
+    has, else before the nearest later one. Asana appends a new section at the
+    end of the board otherwise, so a column added to the standard later (FACTORY
+    TODO) would land after DONE and PARKED on every existing board.
+    `section_gids` maps the board's section names to their gids."""
+    i = STANDARD_SECTIONS.index(name)
+    for prev in reversed(STANDARD_SECTIONS[:i]):
+        if section_gids.get(prev):
+            return {"name": name, "insert_after": section_gids[prev]}
+    for nxt in STANDARD_SECTIONS[i + 1:]:
+        if section_gids.get(nxt):
+            return {"name": name, "insert_before": section_gids[nxt]}
+    return {"name": name}
+
 # Sections where we relax field requirements (Priority/Type/Points/Release).
 # INBOX items haven't been discussed with stakeholders yet, so demanding
 # estimates and types is the wrong order of operations. See
@@ -1057,13 +1081,16 @@ def hygiene_audit(project_gid, dry_run=False):
     print("\n3. Sections")
     resp = api("GET", f"/projects/{project_gid}/sections", params={"opt_fields": "name"})
     existing_sections = {s["name"] for s in resp.get("data", [])} if resp else set()
+    section_gids = {s["name"]: s["gid"] for s in resp.get("data", [])} if resp else {}
     for sname in STANDARD_SECTIONS:
         if sname in existing_sections:
             print(f"   ✅ {sname}")
         else:
             print(f"   ❌ {sname} — creating...")
-            api("POST", f"/projects/{project_gid}/sections",
-                {"name": sname}, dry_run=dry_run)
+            r = api("POST", f"/projects/{project_gid}/sections",
+                    standard_section_body(sname, section_gids), dry_run=dry_run)
+            if r and isinstance(r.get("data"), dict) and r["data"].get("gid"):
+                section_gids[sname] = r["data"]["gid"]
             fixes += 1
     # Asana's placeholder section, called out separately from genuine
     # non-standard ones: a column somebody deliberately added is information,
@@ -1337,7 +1364,7 @@ def create_new_phase(project_gid, phase_name, dry_run=False):
         if sname not in existing_sections:
             print(f"    Creating section: {sname}")
             r = api("POST", f"/projects/{project_gid}/sections",
-                    {"name": sname}, dry_run=dry_run)
+                    standard_section_body(sname, section_gids), dry_run=dry_run)
             if r:
                 section_gids[sname] = r["data"]["gid"]
 

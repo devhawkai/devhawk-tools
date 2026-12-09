@@ -1,8 +1,8 @@
 ---
 name: asana-bootstrap
 description: >-
-  Create a new Asana project to Fraction standard: admins, the 8 custom fields, the 8 sections
-  from INBOX to DONE, metadata, a first Release option and an optional epic scaffold. Run
+  Create a new Asana project to Fraction standard: admins, the 8 custom fields, the standard
+  sections from INBOX to PARKED, metadata, a first Release option and an optional epic scaffold. Run
   /asana-bootstrap.
 disable-model-invocation: true
 ---
@@ -124,7 +124,7 @@ What this attaches (per `${CLAUDE_PLUGIN_ROOT}/skills/asana-hygiene/SKILL.md` St
 
 - **Admins:** the admins listed under `requiredAdmins` in `~/.devhawk/pm/workspace.json`, at least two (required per `${CLAUDE_PLUGIN_ROOT}/skills/_shared/asana-conventions.md` → "Required admins").
 - **8 standard custom fields:** Fraction Priority · Fraction Task Type · Story Points · Task Progress · Release · Sprint · Theme · Feature.
-- **8 standard sections:** INBOX · BACKLOG · TODO · IN PROGRESS · IN REVIEW · READY FOR TESTING · DONE · Ready for Release.
+- **10 standard sections, in order:** INBOX · BACKLOG · TODO · FACTORY TODO · WIP · READY FOR REVIEW · READY FOR TESTING · READY FOR RELEASE · DONE · PARKED. FACTORY TODO is where the factory files the cards it has moved to READY, so people can tell them apart from their own TODO; see `${CLAUDE_PLUGIN_ROOT}/skills/_shared/asana-conventions.md` → "Standard sections".
 
 The hygiene audit at the end will report a fresh project's only "issues": missing `start_on` / `due_on` (handled in Step 5) and zero tasks (handled in Step 6 if you opt in to scaffolding). Both are expected — don't act surprised in the response.
 
@@ -220,7 +220,7 @@ Final report — keep it tight:
 Standards applied:
   ✓ Admins: <the two configured admins>
   ✓ 8 custom fields attached
-  ✓ 8 standard sections
+  ✓ 10 standard sections (INBOX → PARKED, incl. FACTORY TODO)
   ✓ Release option: Phase 1
   ✓ Description + Source line set
   ✓ start_on: <date>
