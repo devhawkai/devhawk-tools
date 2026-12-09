@@ -1,0 +1,166 @@
+# The factory's release protocol for a GitLab project (ADR 0006): the GitLab twin of
+# release-gate.yml, promotion-pr.yml (the `factory promotion request` path) and
+# release-shipped.yml in .github/workflows. See docs/gitlab.md, "Releases".
+#
+# Copy this file and release-gate.py into the project as .gitlab/factory/, then
+# include it from .gitlab-ci.yml, passing the pipeline's inputs through:
+#
+#   spec:
+#     inputs:
+#       factory_release: { type: boolean, default: false }
+#       release_sha: { default: '' }
+#       requested_by: { default: '' }
+#       release_via: { default: '' }
+#       slack_user_id: { default: '' }
+#       release_reason: { default: '' }
+#   ---
+#   include:
+#     - local: .gitlab/factory/release.yml
+#       inputs:
+#         factory_release: $[[ inputs.factory_release ]]
+#         release_sha: $[[ inputs.release_sha ]]
+#         requested_by: $[[ inputs.requested_by ]]
+#         release_via: $[[ inputs.release_via ]]
+#         release_reason: $[[ inputs.release_reason ]]
+#
+# The factory starts a release by creating a pipeline on the default branch with
+# factory_release: true (GitLab 17.10 or later). It never sets pipeline variables.
+#
+# What it gives the project:
+#
+#   factory release gate          A job, in stage `.pre`, on every release pipeline: a
+#                                 promotion MR's merge, the factory's trigger, or
+#                                 break-glass (run pipeline in the UI with
+#                                 factory_release and release_reason). Fails the
+#                                 pipeline when the release isn't allowed, and hands
+#                                 RELEASE_SHA, RELEASE_DIGEST, RELEASE_APPROVED_BY and
+#                                 RELEASE_VIA to the jobs that `need` it.
+#   .factory-release              The rules of a release pipeline, for the project's
+#                                 own production deploy job to extend.
+#   .factory-promotion-request    For a job the project names `factory promotion
+#                                 request`, after staging passed: the factory opens or
+#                                 updates the promotion MR from it.
+#   .factory-release-shipped      For a job the project names `factory release
+#                                 shipped`, after production deployed: the factory
+#                                 posts the release notes from it.
+#
+# Job names are the protocol: the factory matches them exactly.
+#
+# CI/CD variables: FACTORY_BOT_LOGIN (the factory's service account username),
+# FACTORY_GATE_TOKEN (project access token, read_api, Reporter; masked, protected).
+
+spec:
+  inputs:
+    factory_release:
+      type: boolean
+      default: false
+    release_sha:
+      default: ''
+    requested_by:
+      default: ''
+    release_via:
+      default: ''
+    release_reason:
+      default: ''
+    release_file:
+      default: deploy/production.json
+    gate_script:
+      default: .gitlab/factory/release-gate.py
+    python_image:
+      default: python:3.12-slim
+---
+.factory-release:
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      when: never
+    - if: '"$[[ inputs.factory_release ]]" == "true" && ($CI_PIPELINE_SOURCE == "api" || $CI_PIPELINE_SOURCE == "web")'
+    - if: $CI_PIPELINE_SOURCE == "push"
+      changes:
+        - $[[ inputs.release_file ]]
+
+factory release gate:
+  extends: .factory-release
+  stage: .pre
+  image: $[[ inputs.python_image ]]
+  # One production release at a time, in the order they were asked for.
+  resource_group: production-release
+  variables:
+    FACTORY_RELEASE: '$[[ inputs.factory_release ]]'
+    RELEASE_SHA: '$[[ inputs.release_sha ]]'
+    REQUESTED_BY: '$[[ inputs.requested_by ]]'
+    RELEASE_VIA: '$[[ inputs.release_via ]]'
+    RELEASE_REASON: '$[[ inputs.release_reason ]]'
+    RELEASE_FILE: '$[[ inputs.release_file ]]'
+  script:
+    - python3 "$[[ inputs.gate_script ]]"
+  artifacts:
+    reports:
+      dotenv: release.env
+
+.factory-promotion-request:
+  image: $[[ inputs.python_image ]]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")
+  variables:
+    PROMOTION_SHA: $CI_COMMIT_SHA
+    PROMOTION_DIGEST: ''
+    PROMOTION_IMAGE: ''
+    PROMOTION_FILE: '$[[ inputs.release_file ]]'
+    PROMOTION_BRANCH: promote/production
+  script:
+    - mkdir -p promotion-request
+    - |
+      python3 - <<'PY'
+      import json, os
+      body = {
+          "sha": os.environ["PROMOTION_SHA"],
+          "digest": os.environ.get("PROMOTION_DIGEST", ""),
+          "image": os.environ.get("PROMOTION_IMAGE", ""),
+          "file": os.environ["PROMOTION_FILE"],
+          "branch": os.environ["PROMOTION_BRANCH"],
+          "base": os.environ["CI_DEFAULT_BRANCH"],
+      }
+      with open("promotion-request/promotion.json", "w") as fh:
+          json.dump(body, fh, indent=2)
+      print(json.dumps(body, indent=2))
+      PY
+  artifacts:
+    paths:
+      - promotion-request/promotion.json
+    expire_in: 30 days
+
+.factory-release-shipped:
+  extends: .factory-release
+  image: $[[ inputs.python_image ]]
+  # Production is already live: a problem here only means no notes.
+  allow_failure: true
+  variables:
+    RELEASE_PROJECT: ''
+    RELEASE_PATHS: ''
+  script:
+    - mkdir -p release-shipped
+    - |
+      python3 - <<'PY'
+      import json, os, re, sys
+      sha = os.environ.get("RELEASE_SHA_DEPLOYED") or os.environ.get("RELEASE_SHA", "")
+      if not re.fullmatch(r"[0-9a-f]{40}", sha):
+          sys.exit(f"release shipped: sha '{sha}' isn't a full commit (set RELEASE_SHA_DEPLOYED)")
+      body = {
+          "sha": sha,
+          "approved_by": os.environ.get("RELEASE_APPROVED_BY", ""),
+          "via": os.environ.get("RELEASE_VIA", ""),
+      }
+      if os.environ.get("RELEASE_PROJECT"):
+          body["project"] = os.environ["RELEASE_PROJECT"]
+      paths = os.environ.get("RELEASE_PATHS", "").split()
+      if paths:
+          body["paths"] = paths
+      with open("release-shipped/release.json", "w") as fh:
+          json.dump(body, fh)
+      print(json.dumps(body))
+      PY
+  artifacts:
+    paths:
+      - release-shipped/release.json
+    # The factory finds the previous release in earlier release jobs' artifacts.
+    expire_in: 1 year

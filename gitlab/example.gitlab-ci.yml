@@ -1,0 +1,65 @@
+# An example .gitlab-ci.yml for a GitLab project the factory serves, with the
+# release protocol wired in. Only the job names `factory promotion request` and
+# `factory release shipped` are fixed; the deploy jobs are the project's own.
+spec:
+  inputs:
+    factory_release:
+      type: boolean
+      default: false
+    release_sha:
+      default: ''
+    requested_by:
+      default: ''
+    release_via:
+      default: ''
+    slack_user_id:
+      default: ''
+    release_reason:
+      default: ''
+---
+include:
+  - local: .gitlab/factory/release.yml
+    inputs:
+      factory_release: $[[ inputs.factory_release ]]
+      release_sha: $[[ inputs.release_sha ]]
+      requested_by: $[[ inputs.requested_by ]]
+      release_via: $[[ inputs.release_via ]]
+      release_reason: $[[ inputs.release_reason ]]
+
+stages: [test, build, staging, promote, production, notes]
+
+test:
+  stage: test
+  rules:
+    - if: '"$[[ inputs.factory_release ]]" != "true"'
+  script:
+    - echo "the project's checks"
+
+# ... build the image and deploy it to staging, writing IMAGE and DIGEST to a dotenv.
+
+factory promotion request:
+  extends: .factory-promotion-request
+  stage: promote
+  # needs: [deploy staging]
+  variables:
+    PROMOTION_DIGEST: $DIGEST
+    PROMOTION_IMAGE: $IMAGE
+
+deploy production:
+  extends: .factory-release
+  stage: production
+  environment: production
+  needs: [factory release gate]
+  script:
+    # RELEASE_SHA is empty for "what staging runs now": resolve it here, deploy, and
+    # hand the commit production now runs to the notes job.
+    - echo "deploy ${RELEASE_SHA:-staging's commit} (digest ${RELEASE_DIGEST:-from staging})"
+    - echo "RELEASE_SHA_DEPLOYED=${RELEASE_SHA:-$CI_COMMIT_SHA}" > deployed.env
+  artifacts:
+    reports:
+      dotenv: deployed.env
+
+factory release shipped:
+  extends: .factory-release-shipped
+  stage: notes
+  needs: [factory release gate, deploy production]

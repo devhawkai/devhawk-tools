@@ -55,6 +55,12 @@ each plugin needs.
 - [ship-kit — building and shipping code](docs/ship-kit.md)
 - [Something not working?](docs/troubleshooting.md)
 
+## For DevHawk factory projects on GitLab
+
+If DevHawk's software factory releases your GitLab project to production, copy the CI
+kit in [`gitlab/`](gitlab/README.md) into your repository. It isn't a plugin and isn't
+needed for the three plugins above.
+
 ## Keeping up to date
 
 New versions are published here regularly. To get them, start Claude Code and type:
