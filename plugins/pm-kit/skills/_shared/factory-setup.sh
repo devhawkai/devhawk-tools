@@ -187,7 +187,8 @@ windows_on_path() { have powershell.exe || have pwsh.exe || have cmd.exe; }
 # explanation is three paragraphs.
 check_hostname() {
   local h
-  h="$(hostname 2>/dev/null)" || return 0
+  # uname -n, not hostname: minimal distros (Arch) ship no `hostname` binary.
+  h="$(uname -n 2>/dev/null)" || return 0
   [ -n "$h" ] || return 0
   getent hosts "$h" >/dev/null 2>&1 && return 0
 
@@ -522,10 +523,10 @@ report_state() {
     say "distro: $(distro_label) · packages via $(pkg_manager || echo 'none supported (manual)')"
   fi
 
-  if getent hosts "$(hostname 2>/dev/null)" >/dev/null 2>&1; then
-    ok "hostname resolves ($(hostname))"
+  if getent hosts "$(uname -n 2>/dev/null)" >/dev/null 2>&1; then
+    ok "hostname resolves ($(uname -n))"
   else
-    warn "hostname $(hostname) does not resolve — sudo warns on every call"
+    warn "hostname $(uname -n) does not resolve — sudo warns on every call"
   fi
   if [ "$PLATFORM" = "wsl" ]; then
     if interop_enabled && windows_on_path; then ok "Windows interop"

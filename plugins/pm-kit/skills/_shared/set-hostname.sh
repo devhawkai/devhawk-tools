@@ -42,7 +42,7 @@ set -uo pipefail
 NAME="${1:-factory-demo}"
 CHECK=0
 case "${1:-}" in
-  --check) CHECK=1; NAME="$(hostname 2>/dev/null)" ;;
+  --check) CHECK=1; NAME="$(uname -n 2>/dev/null)" ;;
   -h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
   -*) echo "set-hostname: unknown option '$1'" >&2; exit 2 ;;
 esac
@@ -122,7 +122,7 @@ hosts_point_at() {
 }
 
 report() {
-  local h; h="$(hostname 2>/dev/null)"
+  local h; h="$(uname -n 2>/dev/null)"
   printf '\n\033[1mhostname\033[0m\n'
   ok "running as: $h"
   if getent hosts "$h" >/dev/null 2>&1; then ok "resolves — sudo is quiet"
