@@ -10,6 +10,7 @@ You don't need to remember commands — describe what you want and Claude picks 
 |---|---|---|
 | `/project-planner` | Works through a project with you, from first idea to a plan the team can build, and keeps the project's tracker file current | "plan the Acme rebuild", "pick up the Acme project" |
 | `/planning-docs` | Writes a vision doc, one-pager, technical brief or decision doc, outline first | "write a one-pager for the export feature" |
+| `/live-call` | Follows a call while it happens (through Fireflies) and keeps a short recap in simple words, ready to read out at the end. Changes nothing | "I'm on a call, recap as we go" |
 | `/meeting-processor` | Turns a call transcript into a meeting note: the key points on top, the full transcript below | "process this call" |
 | `/debrief` | After a call, proposes the cards, comments and moves it implies, and makes the ones you approve | "debrief the call" |
 | `/agenda` | Drafts the agenda for the next call, led by the current priorities | "agenda for today's Acme call" |

@@ -7,7 +7,7 @@ follows the right process for you.
 | Plugin | What it helps with | Say things like |
 |---|---|---|
 | **pm-kit** | Keeping an **Asana** project board tidy: adding cards the right way, commenting, setting up a new board, cleaning up an old one | "add a card for the login bug", "clean up the board" |
-| **plan-kit** | The project notes beside your board: plan a project, turn call transcripts into meeting notes, update the board after a call, draft the next agenda, build a progress page. Works with pm-kit | "plan the Acme project", "process this call", "agenda for today's call", "make a milestone tracker" |
+| **plan-kit** | The project notes beside your board: plan a project, recap a call as it happens, turn call transcripts into meeting notes, update the board after a call, draft the next agenda, build a progress page. Works with pm-kit | "plan the Acme project", "process this call", "agenda for today's call", "make a milestone tracker" |
 | **ship-kit** | Building software with Claude: pick up the next task, write the code and tests, open a pull request on GitHub, review it, run the tests | "what's next?", "write tests for this", "create a PR", "run the tests" |
 
 Install the ones you need; plan-kit needs pm-kit alongside it. Everything runs on your own computer — there is no server to sign up

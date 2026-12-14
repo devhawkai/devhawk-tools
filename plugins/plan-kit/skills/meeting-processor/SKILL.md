@@ -39,6 +39,8 @@ Observations, Non-Board Actionables, Board Actionables, or Key Quotes. It sets t
     meeting page and hand over the file. Do not fall back to saving MCP output by hand.
   - Treat the saved file as the source from then on. Never work from a Fireflies summary;
     full transcript only.
+  - After `live-call`, fetch the final transcript the same way. Its `-live.md` file holds live
+    captions, not the transcript of record, so never use it as the source.
 - **Project key.** One folder under `projects/`. Pick it the way `log-item` does: match
   participants and topics against tracker summaries and stakeholder maps. Two plausible
   projects means ask one question, not split the call.

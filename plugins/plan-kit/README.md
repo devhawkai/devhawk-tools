@@ -1,7 +1,7 @@
 # plan-kit
 
 Claude Code plugin for the project folder that sits beside your board: plan a project, write
-planning docs, turn call transcripts into meeting notes, update the board after a call, draft the
+planning docs, recap a call as it happens, turn call transcripts into meeting notes, update the board after a call, draft the
 next agenda, file stray notes, keep the tracker tidy, write a short project brief, and build a
 progress page. Install it alongside pm-kit, which does the board writes.
 
