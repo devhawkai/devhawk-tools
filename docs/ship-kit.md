@@ -48,6 +48,7 @@ Two free plugins from Anthropic make ship-kit better. In Claude Code:
 | `/test-gen` | Writes tests for what you just changed (best suited to JavaScript/TypeScript projects) | "write tests for this" |
 | `/test-run` | Runs your tests and writes a one-page summary of what passed and failed | "run the tests", "are the tests passing?" |
 | `/uat-run` | Opens your app in a real browser and checks each acceptance criterion like a person would, with screenshots — changes nothing | "check the acceptance criteria", "run UAT against localhost:3000" |
+| `/rapid-pm` | Plays every card in your test column on the live site, looking only, and gives you one page to mark Good, Bad, Push back (with a reason) or Skip | "test my cards", "go through ready for testing" |
 | `/create-pr` | Brings your branch up to date and opens a pull request on GitHub | "create a PR", "open a draft PR" |
 | `/pr-review` | Reviews a pull request: style checks, type checks, convention checks and a code review, then posts comments | "review PR 42", "pr review" |
 | `/pr-watch` | Checks your open pull requests and tells you only about the ones that need you | "any PRs ready?", "watch my PRs" |
